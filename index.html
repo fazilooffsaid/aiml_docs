@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>RNN/LSTM Text Generator</title>
+
+  <!-- Google Fonts: display font + body font -->
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+
+  <!-- Main stylesheet -->
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+  <!-- ===== BACKGROUND GRID OVERLAY ===== -->
+  <div class="bg-grid"></div>
+  <div class="bg-glow top-glow"></div>
+  <div class="bg-glow bottom-glow"></div>
+
+  <!-- ===== HEADER ===== -->
+  <header class="site-header fade-in">
+    <div class="header-badge">Deep Learning Project</div>
+    <h1 class="site-title">AI Text Generator</h1>
+    <p class="site-sub">using <span class="highlight">RNN / LSTM</span> Architecture</p>
+    <p class="site-desc">
+      This project demonstrates creative text generation inspired by
+      Recurrent Neural Network &amp; Long Short-Term Memory models —
+      running entirely in your browser.
+    </p>
+  </header>
+
+  <!-- ===== MAIN CARD ===== -->
+  <main class="main-card fade-in delay-1">
+
+    <!-- INPUT ROW -->
+    <div class="field-group">
+      <label for="seedInput" class="field-label">Seed Phrase</label>
+      <div class="input-row">
+        <input
+          type="text"
+          id="seedInput"
+          class="text-input"
+          placeholder="e.g. AI systems are…"
+          maxlength="80"
+        />
+        <!-- Generate button -->
+        <button id="generateBtn" class="glow-btn" onclick="generateText()">
+          <span class="btn-icon">&#9654;</span>
+          Generate
+        </button>
+      </div>
+    </div>
+
+    <!-- TEMPERATURE SLIDER -->
+    <div class="field-group">
+      <label class="field-label">
+        Temperature
+        <span class="temp-badge" id="tempValue">0.7</span>
+        <span class="temp-hint">— higher = more creative / random</span>
+      </label>
+      <input
+        type="range"
+        id="tempSlider"
+        class="slider"
+        min="0.1" max="1.5" step="0.1" value="0.7"
+        oninput="updateTemp(this.value)"
+      />
+      <div class="slider-labels">
+        <span>Focused (0.1)</span>
+        <span>Balanced</span>
+        <span>Creative (1.5)</span>
+      </div>
+    </div>
+
+    <!-- OUTPUT BOX -->
+    <div class="field-group">
+      <label class="field-label">Generated Text</label>
+      <div class="output-box" id="outputBox">
+        <span class="placeholder-text">Your AI-generated text will appear here…</span>
+      </div>
+      <!-- Copy button -->
+      <button class="copy-btn" id="copyBtn" onclick="copyText()" style="display:none;">
+        &#128203; Copy
+      </button>
+    </div>
+
+    <!-- METRICS ROW -->
+    <div class="metrics-row" id="metricsRow" style="display:none;">
+      <div class="metric-card fade-in">
+        <div class="metric-icon">&#128200;</div>
+        <div class="metric-label">Loss</div>
+        <div class="metric-value" id="metricLoss">—</div>
+      </div>
+      <div class="metric-card fade-in delay-1">
+        <div class="metric-icon">&#128736;</div>
+        <div class="metric-label">Perplexity</div>
+        <div class="metric-value" id="metricPerplexity">—</div>
+      </div>
+      <div class="metric-card fade-in delay-2">
+        <div class="metric-icon">&#9989;</div>
+        <div class="metric-label">Accuracy</div>
+        <div class="metric-value" id="metricAccuracy">—</div>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- ===== CONCEPTS SECTION ===== -->
+  <section class="concepts-section fade-in delay-2">
+    <h2 class="section-title">How It Works</h2>
+    <div class="concepts-grid">
+
+      <div class="concept-card">
+        <div class="concept-number">01</div>
+        <h3 class="concept-heading">Recurrent Neural Network (RNN)</h3>
+        <p class="concept-body">
+          An RNN is a type of neural network designed to process
+          <em>sequential data</em>. Unlike standard networks, it has
+          loops that allow information to persist — giving it a
+          "memory" of previous inputs when predicting the next word.
+        </p>
+      </div>
+
+      <div class="concept-card">
+        <div class="concept-number">02</div>
+        <h3 class="concept-heading">Long Short-Term Memory (LSTM)</h3>
+        <p class="concept-body">
+          LSTMs are a special type of RNN that solve the
+          <em>vanishing gradient problem</em>. They use gating
+          mechanisms (input, forget, output gates) to selectively
+          remember or forget information across long sequences,
+          producing more coherent text.
+        </p>
+      </div>
+
+      <div class="concept-card">
+        <div class="concept-number">03</div>
+        <h3 class="concept-heading">Temperature Sampling</h3>
+        <p class="concept-body">
+          Temperature controls the <em>randomness</em> of predictions.
+          A low temperature (≈ 0.1) makes the model conservative and
+          repetitive; a high temperature (≈ 1.5) makes it more creative
+          and unpredictable — like adjusting a creativity dial.
+        </p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="site-footer fade-in">
+    <p>Created for <span class="highlight">Deep Learning Mini Project</span></p>
+    <p class="footer-sub">Pure HTML · CSS · JavaScript — No backend required</p>
+  </footer>
+
+  <!-- Main JavaScript -->
+  <script src="script.js"></script>
+
+</body>
+</html>
